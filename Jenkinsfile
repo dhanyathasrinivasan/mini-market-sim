@@ -1,15 +1,12 @@
 pipeline {
-    agent {
-        label 'macos'
-    }
+    agent any
 
     options {
         timestamps()
         disableConcurrentBuilds()
         buildDiscarder(logRotator(numToKeepStr: '20'))
     }
-   
-   // THIS TRIGGERS THE AUTO-BUILD ON EVERY GIT COMMIT!
+
     triggers {
         pollSCM('* * * * *')
     }
