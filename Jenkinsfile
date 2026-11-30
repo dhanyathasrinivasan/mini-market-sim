@@ -6,6 +6,11 @@ pipeline {
         disableConcurrentBuilds()
         buildDiscarder(logRotator(numToKeepStr: '20'))
     }
+   
+   // THIS TRIGGERS THE AUTO-BUILD ON EVERY GIT COMMIT!
+    triggers {
+        pollSCM('* * * * *')
+    }
 
     environment {
         BUILD_DIR  = 'build'
