@@ -32,5 +32,6 @@ int main(int argc, char* argv[]) {
                   << "\n";
     }
     std::cout << "========================================\n";
+    std::cout << "End of the code";
     return 0;
 }
